@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>60%交易法則 - 放棄完美，抓住機會</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1d29;
+            --accent-gold: #f59e0b;
+            --success-green: #059669;
+            --warning-red: #dc2626;
+            --neutral-light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #0f172a 100%);
+            color: var(--neutral-light);
+            overflow-x: hidden;
+        }
+        
+        .hero-bg {
+            background-image: url('./resources/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--accent-gold) 0%, #fbbf24 100%);
+            transition: width 0.8s ease;
+        }
+        
+        #p5-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse-glow {
+            from { box-shadow: 0 0 20px rgba(245, 158, 11, 0.3); }
+            to { box-shadow: 0 0 40px rgba(245, 158, 11, 0.6); }
+        }
+    </style>
+</head>
+<body>
+    <div id="p5-background"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-gradient">60%交易法則</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-gray-300 hover:text-yellow-400 transition-colors duration-300">首頁</a>
+                        <a href="mindset-guide.html" class="text-gray-300 hover:text-yellow-400 transition-colors duration-300">心態指南</a>
+                        <a href="risk-calculator.html" class="text-gray-300 hover:text-yellow-400 transition-colors duration-300">風險工具</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative pt-16">
+        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="floating-element">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                    <span class="text-gradient italic">放棄完美</span><br>
+                    <span class="text-white">抓住機會</span>
+                </h1>
+            </div>
+            <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-3xl mx-auto leading-relaxed">
+                在交易中等待100%準備就緒是最大陷阱。當你感覺60%準備好時，就是行動的最佳時機。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                <button onclick="scrollToCalculator()" class="bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-4 px-8 rounded-lg transition-all duration-300 pulse-glow">
+                    測試60%規則
+                </button>
+                <button onclick="scrollToStory()" class="glass-card hover:bg-white hover:bg-opacity-10 text-white font-bold py-4 px-8 rounded-lg transition-all duration-300">
+                    查看成功案例
+                </button>
+            </div>
+            <div class="text-sm text-gray-400">
+                基於真實交易心理學研究 | 已幫助1000+交易者突破瓶頸
+            </div>
+        </div>
+    </section>
+
+    <!-- 60% Rule Calculator -->
+    <section id="calculator" class="py-20 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gradient mb-4">60%規則計算器</h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+                    拖動滑塊評估你對當前交易機會的準備程度，獲得個性化的行動建議
+                </p>
+            </div>
+            
+            <div class="glass-card rounded-2xl p-8 md:p-12 hover-lift">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">評估你的準備程度</h3>
+                        <div class="mb-8">
+                            <label class="block text-sm font-medium mb-4">當前準備度: <span id="readiness-value" class="text-gradient font-bold">50%</span></label>
+                            <div class="relative">
+                                <input type="range" id="readiness-slider" min="0" max="100" value="50" 
+                                       class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                <div class="flex justify-between text-xs text-gray-400 mt-2">
+                                    <span>完全沒準備</span>
+                                    <span class="text-yellow-400 font-bold">60%最佳點</span>
+                                    <span>完全準備好</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>準備度進度</span>
+                                <span id="progress-text">50%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-3">
+                                <div id="progress-bar" class="progress-bar h-3 rounded-full" style="width: 50%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div id="recommendation" class="glass-card rounded-lg p-6 mb-4">
+                                <h4 class="font-bold text-lg mb-2">行動建議</h4>
+                                <p id="recommendation-text" class="text-gray-300">
+                                    繼續觀察市場，同時加強學習和準備
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div id="readiness-chart" class="h-80 w-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opportunity Cost Calculator -->
+    <section class="py-20 bg-black bg-opacity-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gradient mb-4">機會成本計算器</h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+                    計算等待完美時機的潛在損失，了解60%行動的價值
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card rounded-xl p-6 hover-lift">
+                    <h3 class="text-xl font-bold mb-4 text-center">等待成本</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm mb-2">等待時間 (天)</label>
+                            <input type="number" id="wait-days" value="30" min="1" max="365" 
+                                   class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">預期日收益 (%)</label>
+                            <input type="number" id="daily-return" value="2" min="0.1" max="10" step="0.1"
+                                   class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-xl p-6 hover-lift">
+                    <h3 class="text-xl font-bold mb-4 text-center">投資參數</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm mb-2">投資金額 (元)</label>
+                            <input type="number" id="investment-amount" value="100000" min="1000" max="10000000" step="1000"
+                                   class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">成功概率 (%)</label>
+                            <input type="number" id="success-rate" value="60" min="10" max="90"
+                                   class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-xl p-6 hover-lift">
+                    <h3 class="text-xl font-bold mb-4 text-center">結果分析</h3>
+                    <div class="space-y-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gradient" id="lost-profit">¥0</div>
+                            <div class="text-sm text-gray-400">錯失的潛在收益</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-bold text-green-400" id="action-profit">¥0</div>
+                            <div class="text-sm text-gray-400">60%行動預期收益</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-bold text-yellow-400" id="net-benefit">¥0</div>
+                            <div class="text-sm text-gray-400">行動淨優勢</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Story -->
+    <section id="story" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gradient mb-4">真實成功案例</h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+                    看看其他交易者如何應用60%規則實現突破
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="./resources/decision-concept.jpg" alt="交易決策概念" class="rounded-xl shadow-2xl w-full">
+                </div>
+                <div class="space-y-6">
+                    <div class="glass-card rounded-xl p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gradient">小李的交易轉變</h3>
+                        <p class="text-gray-300 mb-4">
+                            小李原本是一個完美主義交易者，總是等待"完美"的入場時機，結果錯過了無數機會。學會60%規則後，他的交易頻率提高了40%，年化收益率從8%提升到25%。
+                        </p>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="text-2xl font-bold text-green-400">+40%</div>
+                                <div class="text-xs text-gray-400">交易頻率</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-yellow-400">25%</div>
+                                <div class="text-xs text-gray-400">年化收益</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-blue-400">60%</div>
+                                <div class="text-xs text-gray-400">平均準備度</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-xl p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gradient">關鍵轉折點</h3>
+                        <p class="text-gray-300">
+                            "我意識到市場不會等待任何人。當我感覺有60%把握時就果斷行動，通過實踐來完善策略，而不是在紙上談兵。這個心態轉變徹底改變了我的交易生涯。"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action Guide -->
+    <section class="py-20 bg-black bg-opacity-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gradient mb-4">立即行動指南</h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+                    三步驟開始應用60%規則，提升你的交易表現
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card rounded-xl p-8 text-center hover-lift">
+                    <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-black">1</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">識別機會</h3>
+                    <p class="text-gray-300">
+                        當你發現一個交易機會時，快速評估你的準備程度，不要過度分析。
+                    </p>
+                </div>
+                
+                <div class="glass-card rounded-xl p-8 text-center hover-lift">
+                    <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-black">2</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">60%評估</h3>
+                    <p class="text-gray-300">
+                        誠實評估你是否達到60%的準備度。如果是，就準備行動。
+                    </p>
+                </div>
+                
+                <div class="glass-card rounded-xl p-8 text-center hover-lift">
+                    <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-black">3</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">果斷行動</h3>
+                    <p class="text-gray-300">
+                        設定好風險控制，果斷執行交易。在實踐中學習和完善。
+                    </p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button onclick="window.location.href='mindset-guide.html'" class="bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-4 px-8 rounded-lg transition-all duration-300 pulse-glow">
+                    深入學習交易心態
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-700">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">
+                © 2024 60%交易法則. 基於科學的交易心理學研究，助力交易者實現突破。
+            </p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

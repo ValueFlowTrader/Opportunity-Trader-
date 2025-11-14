@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>風險管理工具 - 60%交易法則</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1d29;
+            --accent-gold: #f59e0b;
+            --success-green: #059669;
+            --warning-red: #dc2626;
+            --neutral-light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #0f172a 100%);
+            color: var(--neutral-light);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .step-indicator {
+            transition: all 0.3s ease;
+        }
+        
+        .step-indicator.active {
+            background: var(--accent-gold);
+            color: black;
+        }
+        
+        .step-indicator.completed {
+            background: var(--success-green);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-xl font-bold text-gradient">60%交易法則</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-300 hover:text-yellow-400 transition-colors duration-300">首頁</a>
+                        <a href="mindset-guide.html" class="text-gray-300 hover:text-yellow-400 transition-colors duration-300">心態指南</a>
+                        <a href="#tools" class="text-yellow-400">風險工具</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">
+                <span class="text-gradient">風險管理工具</span>
+            </h1>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                科學評估交易風險，制定合理的資金管理策略
+            </p>
+        </div>
+    </section>
+
+    <!-- Multi-Step Assessment Tool -->
+    <section id="tools" class="py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gradient mb-4">交易機會評估</h2>
+                <p class="text-gray-300 text-lg">
+                    通過多維度評估，科學判斷交易機會的價值
+                </p>
+            </div>
+            
+            <!-- Progress Indicator -->
+            <div class="flex justify-center mb-12">
+                <div class="flex items-center space-x-4">
+                    <div class="step-indicator active w-10 h-10 rounded-full flex items-center justify-center font-bold" id="step-1">1</div>
+                    <div class="w-16 h-1 bg-gray-600" id="progress-1"></div>
+                    <div class="step-indicator w-10 h-10 rounded-full flex items-center justify-center font-bold bg-gray-600" id="step-2">2</div>
+                    <div class="w-16 h-1 bg-gray-600" id="progress-2"></div>
+                    <div class="step-indicator w-10 h-10 rounded-full flex items-center justify-center font-bold bg-gray-600" id="step-3">3</div>
+                    <div class="w-16 h-1 bg-gray-600" id="progress-3"></div>
+                    <div class="step-indicator w-10 h-10 rounded-full flex items-center justify-center font-bold bg-gray-600" id="step-4">4</div>
+                </div>
+            </div>
+            
+            <div class="glass-card rounded-xl p-8">
+                <!-- Step 1: Market Analysis -->
+                <div id="assessment-step-1" class="assessment-step">
+                    <h3 class="text-2xl font-bold mb-6 text-center">市場分析評估</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-bold mb-4 text-yellow-400">技術面分析</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm mb-2">趨勢清晰度 (1-10分)</label>
+                                    <input type="range" id="trend-clarity" min="1" max="10" value="5" 
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>模糊</span>
+                                        <span id="trend-clarity-value">5</span>
+                                        <span>清晰</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm mb-2">支撐阻力位明確度 (1-10分)</label>
+                                    <input type="range" id="sr-clarity" min="1" max="10" value="5" 
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>不明確</span>
+                                        <span id="sr-clarity-value">5</span>
+                                        <span>非常明確</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm mb-2">成交量配合度 (1-10分)</label>
+                                    <input type="range" id="volume-match" min="1" max="10" value="5" 
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>不配合</span>
+                                        <span id="volume-match-value">5</span>
+                                        <span>完美配合</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold mb-4 text-green-400">基本面分析</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm mb-2">市場情緒指標 (1-10分)</label>
+                                    <input type="range" id="market-sentiment" min="1" max="10" value="5" 
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>恐慌</span>
+                                        <span id="market-sentiment-value">5</span>
+                                        <span>貪婪</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm mb-2">宏觀經濟影響 (1-10分)</label>
+                                    <input type="range" id="macro-impact" min="1" max="10" value="5" 
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>負面</span>
+                                        <span id="macro-impact-value">5</span>
+                                        <span>正面</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm mb-2">行業前景 (1-10分)</label>
+                                    <input type="range" id="sector-outlook" min="1" max="10" value="5" 
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>悲觀</span>
+                                        <span id="sector-outlook-value">5</span>
+                                        <span>樂觀</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Risk Assessment -->
+                <div id="assessment-step-2" class="assessment-step hidden">
+                    <h3 class="text-2xl font-bold mb-6 text-center">風險評估</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-bold mb-4 text-red-400">風險參數</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm mb-2">入場價格</label>
+                                    <input type="number" id="entry-price" placeholder="輸入入場價格" step="0.01"
+                                           class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-sm mb-2">止損價格</label>
+                                    <input type="number" id="stop-loss" placeholder="輸入止損價格" step="0.01"
+                                           class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-sm mb-2">止盈價格</label>
+                                    <input type="number" id="take-profit" placeholder="輸入止盈價格" step="0.01"
+                                           class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold mb-4 text-blue-400">資金管理</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm mb-2">賬戶總資金 (元)</label>
+                                    <input type="number" id="total-capital" placeholder="輸入總資金" step="1000"
+                                           class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-sm mb-2">風險承受能力 (%)</label>
+                                    <input type="range" id="risk-tolerance" min="1" max="10" value="3" 
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>1%</span>
+                                        <span id="risk-tolerance-value">3%</span>
+                                        <span>10%</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm mb-2">預期持倉時間</label>
+                                    <select id="holding-period" class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                                        <option value="1">日內交易</option>
+                                        <option value="3">短線（3天內）</option>
+                                        <option value="7">中線（1週內）</option>
+                                        <option value="30">長線（1月內）</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Personal Readiness -->
+                <div id="assessment-step-3" class="assessment-step hidden">
+                    <h3 class="text-2xl font-bold mb-6 text-center">個人準備度評估</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-bold mb-4 text-purple-400">心理狀態</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm mb-2">交易信心 (1-10分)</label>
+                                    <input type="range" id="trading-confidence" min="1" max="10" value="5" 
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>沒信心</span>
+                                        <span id="trading-confidence-value">5</span>
+                                        <span>非常有信心</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm mb-2">情緒穩定性 (1-10分)</label>
+                                    <input type="range" id="emotional-stability" min="1" max="10" value="5" 
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>容易衝動</span>
+                                        <span id="emotional-stability-value">5</span>
+                                        <span>非常穩定</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm mb-2">市場熟悉度 (1-10分)</label>
+                                    <input type="range" id="market-familiarity" min="1" max="10" value="5" 
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>完全陌生</span>
+                                        <span id="market-familiarity-value">5</span>
+                                        <span>非常熟悉</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold mb-4 text-indigo-400">技能水平</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm mb-2">技術分析能力 (1-10分)</label>
+                                    <input type="range" id="technical-skill" min="1" max="10" value="5" 
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>初學者</span>
+                                        <span id="technical-skill-value">5</span>
+                                        <span>專家級</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm mb-2">基本面分析能力 (1-10分)</label>
+                                    <input type="range" id="fundamental-skill" min="1" max="10" value="5" 
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>不了解</span>
+                                        <span id="fundamental-skill-value">5</span>
+                                        <span>精通</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm mb-2">風險管理經驗 (1-10分)</label>
+                                    <input type="range" id="risk-experience" min="1" max="10" value="5" 
+                                           class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                    <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                        <span>沒經驗</span>
+                                        <span id="risk-experience-value">5</span>
+                                        <span>豐富經驗</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 4: Results -->
+                <div id="assessment-step-4" class="assessment-step hidden">
+                    <h3 class="text-2xl font-bold mb-6 text-center">評估結果</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <div id="assessment-chart" class="h-80"></div>
+                        </div>
+                        <div>
+                            <div id="assessment-summary" class="space-y-4">
+                                <!-- Results will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation Buttons -->
+                <div class="flex justify-between mt-8">
+                    <button id="prev-btn" onclick="previousStep()" class="bg-gray-600 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 hidden">
+                        上一步
+                    </button>
+                    <button id="next-step-btn" onclick="nextStep()" class="bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-3 px-6 rounded-lg transition-all duration-300 ml-auto">
+                        下一步
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Risk Calculator -->
+    <section class="py-16 bg-black bg-opacity-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gradient mb-4">風險計算器</h2>
+                <p class="text-gray-300 text-lg">
+                    精確計算交易風險，制定合理的倉位管理策略
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card rounded-xl p-6 hover-lift">
+                    <h3 class="text-xl font-bold mb-4 text-center">頭寸計算</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm mb-2">賬戶餘額 (元)</label>
+                            <input type="number" id="account-balance" placeholder="100000" step="1000"
+                                   class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">風險比例 (%)</label>
+                            <input type="number" id="risk-percentage" placeholder="2" min="0.5" max="10" step="0.5"
+                                   class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">止損點差</label>
+                            <input type="number" id="stop-loss-pips" placeholder="50" min="1"
+                                   class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                        </div>
+                        <button onclick="calculatePositionSize()" class="w-full bg-blue-500 hover:bg-blue-400 text-white font-bold py-2 px-4 rounded transition-all duration-300">
+                            計算頭寸
+                        </button>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gradient" id="position-size-result">-</div>
+                            <div class="text-sm text-gray-400">建議頭寸大小</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-xl p-6 hover-lift">
+                    <h3 class="text-xl font-bold mb-4 text-center">風險回報比</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm mb-2">入場價格</label>
+                            <input type="number" id="entry-price-rr" placeholder="100" step="0.01"
+                                   class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">止損價格</label>
+                            <input type="number" id="stop-loss-rr" placeholder="95" step="0.01"
+                                   class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">止盈價格</label>
+                            <input type="number" id="take-profit-rr" placeholder="110" step="0.01"
+                                   class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                        </div>
+                        <button onclick="calculateRiskReward()" class="w-full bg-green-500 hover:bg-green-400 text-white font-bold py-2 px-4 rounded transition-all duration-300">
+                            計算風險回報
+                        </button>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gradient" id="risk-reward-ratio">-</div>
+                            <div class="text-sm text-gray-400">風險回報比</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-xl p-6 hover-lift">
+                    <h3 class="text-xl font-bold mb-4 text-center">損益分析</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm mb-2">交易數量</label>
+                            <input type="number" id="trade-quantity" placeholder="1000" min="1"
+                                   class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">預期勝率 (%)</label>
+                            <input type="number" id="win-rate" placeholder="60" min="1" max="100"
+                                   class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">平均盈利/虧損比</label>
+                            <input type="number" id="profit-loss-ratio" placeholder="2" min="0.1" step="0.1"
+                                   class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                        </div>
+                        <button onclick="calculateExpectancy()" class="w-full bg-purple-500 hover:bg-purple-400 text-white font-bold py-2 px-4 rounded transition-all duration-300">
+                            計算期望值
+                        </button>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-gradient" id="expectancy-result">-</div>
+                            <div class="text-sm text-gray-400">每筆交易期望值</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trading Log -->
+    <section class="py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gradient mb-4">交易決策日誌</h2>
+                <p class="text-gray-300 text-lg">
+                    記錄你的交易決策，追蹤60%法則的實施效果
+                </p>
+            </div>
+            
+            <div class="glass-card rounded-xl p-8">
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">添加新記錄</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm mb-2">交易品種</label>
+                                <input type="text" id="trade-symbol" placeholder="如：BTC/USDT"
+                                       class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">決策原因</label>
+                                <textarea id="decision-reason" rows="3" placeholder="記錄做出交易決策的原因"
+                                          class="w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-white resize-none"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2">準備度評估 (1-10)</label>
+                                <input type="range" id="readiness-log" min="1" max="10" value="6"
+                                       class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                                <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                    <span>1</span>
+                                    <span id="readiness-log-value">6</span>
+                                    <span>10</span>
+                                </div>
+                            </div>
+                            <button onclick="addTradeLog()" class="w-full bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-2 px-4 rounded transition-all duration-300">
+                                添加記錄
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">統計分析</h3>
+                        <div id="trading-stats" class="space-y-4">
+                            <div class="flex justify-between">
+                                <span>總交易次數：</span>
+                                <span id="total-trades">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>平均準備度：</span>
+                                <span id="avg-readiness">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>高準備度交易 (8-10)：</span>
+                                <span id="high-readiness-trades">0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>60%法則遵循率：</span>
+                                <span id="sixty-percent-rule-rate">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">交易記錄</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-gray-600">
+                                    <th class="text-left py-2">時間</th>
+                                    <th class="text-left py-2">品種</th>
+                                    <th class="text-left py-2">決策原因</th>
+                                    <th class="text-left py-2">準備度</th>
+                                    <th class="text-left py-2">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trade-log-table">
+                                <!-- Trade logs will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-700">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">
+                © 2024 60%交易法則. 基於科學的交易心理學研究，助力交易者實現突破。
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Assessment tool variables
+        let currentStep = 1;
+        let assessmentData = {};
+        let tradeLogs = JSON.parse(localStorage.getItem('tradeLogs')) || [];
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSliders();
+            loadTradeLogs();
+            updateTradingStats();
+        });
+        
+        // Initialize all sliders
+        function initializeSliders() {
+            // Market analysis sliders
+            const sliders = [
+                'trend-clarity', 'sr-clarity', 'volume-match', 'market-sentiment', 
+                'macro-impact', 'sector-outlook', 'trading-confidence', 'emotional-stability',
+                'market-familiarity', 'technical-skill', 'fundamental-skill', 'risk-experience',
+                'readiness-log'
+            ];
+            
+            sliders.forEach(sliderId => {
+                const slider = document.getElementById(sliderId);
+                if (slider) {
+                    slider.addEventListener('input', function() {
+                        const valueDisplay = document.getElementById(sliderId + '-value');
+                        if (valueDisplay) {
+                            valueDisplay.textContent = this.value;
+                        }
+                    });
+                }
+            });
+        }
+        
+        // Assessment step navigation
+        function nextStep() {
+            if (currentStep < 4) {
+                // Hide current step
+                document.getElementById(`assessment-step-${currentStep}`).classList.add('hidden');
+                
+                // Update step indicator
+                document.getElementById(`step-${currentStep}`).classList.remove('active');
+                document.getElementById(`step-${currentStep}`).classList.add('completed');
+                document.getElementById(`progress-${currentStep}`).style.background = '#059669';
+                
+                currentStep++;
+                
+                // Show next step
+                document.getElementById(`assessment-step-${currentStep}`).classList.remove('hidden');
+                document.getElementById(`step-${currentStep}`).classList.add('active');
+                
+                // Show previous button
+                document.getElementById('prev-btn').classList.remove('hidden');
+                
+                // Update button text
+                if (currentStep === 4) {
+                    document.getElementById('next-step-btn').style.display = 'none';
+                    calculateAssessmentResult();
+                }
+            }
+        }
+        
+        function previousStep() {
+            if (currentStep > 1) {
+                // Hide current step
+                document.getElementById(`assessment-step-${currentStep}`).classList.add('hidden');
+                
+                // Update step indicator
+                document.getElementById(`step-${currentStep}`).classList.remove('active');
+                currentStep--;
+                
+                // Show previous step
+                document.getElementById(`assessment-step-${currentStep}`).classList.remove('hidden');
+                document.getElementById(`step-${currentStep}`).classList.add('active');
+                document.getElementById(`step-${currentStep}`).classList.remove('completed');
+                document.getElementById(`progress-${currentStep}`).style.background = '#6b7280';
+                
+                // Hide previous button if first step
+                if (currentStep === 1) {
+                    document.getElementById('prev-btn').classList.add('hidden');
+                }
+                
+                // Show next button
+                document.getElementById('next-step-btn').style.display = 'block';
+            }
+        }
+        
+        // Calculate assessment result
+        function calculateAssessmentResult() {
+            // Collect all assessment data
+            const technicalScore = (
+                parseInt(document.getElementById('trend-clarity').value) +
+                parseInt(document.getElementById('sr-clarity').value) +
+                parseInt(document.getElementById('volume-match').value)
+            ) / 3;
+            
+            const fundamentalScore = (
+                parseInt(document.getElementById('market-sentiment').value) +
+                parseInt(document.getElementById('macro-impact').value) +
+                parseInt(document.getElementById('sector-outlook').value)
+            ) / 3;
+            
+            const psychologicalScore = (
+                parseInt(document.getElementById('trading-confidence').value) +
+                parseInt(document.getElementById('emotional-stability').value) +
+                parseInt(document.getElementById('market-familiarity').value)
+            ) / 3;
+            
+            const skillScore = (
+                parseInt(document.getElementById('technical-skill').value) +
+                parseInt(document.getElementById('fundamental-skill').value) +
+                parseInt(document.getElementById('risk-experience').value)
+            ) / 3;
+            
+            const overallScore = (technicalScore + fundamentalScore + psychologicalScore + skillScore) / 4;
+            
+            // Display results
+            displayAssessmentResults({
+                technical: technicalScore,
+                fundamental: fundamentalScore,
+                psychological: psychologicalScore,
+                skill: skillScore,
+                overall: overallScore
+            });
+        }
+        
+        function displayAssessmentResults(scores) {
+            // Create radar chart
+            const chartDom = document.getElementById('assessment-chart');
+            const chart = echarts.init(chartDom);
+            
+            const option = {
+                backgroundColor: 'transparent',
+                tooltip: {
+                    trigger: 'axis',
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    borderColor: '#f59e0b',
+                    textStyle: { color: '#ffffff' }
+                },
+                radar: {
+                    indicator: [
+                        { name: '技術分析', max: 10 },
+                        { name: '基本面分析', max: 10 },
+                        { name: '心理狀態', max: 10 },
+                        { name: '技能水平', max: 10 }
+                    ],
+                    axisLine: { lineStyle: { color: '#6b7280' } },
+                    axisLabel: { color: '#9ca3af' },
+                    splitLine: { lineStyle: { color: '#374151' } }
+                },
+                series: [{
+                    name: '評估結果',
+                    type: 'radar',
+                    data: [{
+                        value: [scores.technical, scores.fundamental, scores.psychological, scores.skill],
+                        name: '你的得分',
+                        itemStyle: { color: '#f59e0b' },
+                        areaStyle: { color: 'rgba(245, 158, 11, 0.3)' }
+                    }]
+                }]
+            };
+            
+            chart.setOption(option);
+            
+            // Display summary
+            const summary = document.getElementById('assessment-summary');
+            let recommendation = '';
+            
+            if (scores.overall >= 7) {
+                recommendation = '準備度優秀，可以果斷行動';
+            } else if (scores.overall >= 5) {
+                recommendation = '準備度良好，建議謹慎行動';
+            } else {
+                recommendation = '準備度不足，建議繼續學習';
+            }
+            
+            summary.innerHTML = `
+                <div class="glass-card rounded-lg p-4 mb-4">
+                    <h4 class="font-bold text-lg mb-2">綜合評分</h4>
+                    <div class="text-3xl font-bold text-gradient mb-2">${scores.overall.toFixed(1)}/10</div>
+                    <div class="text-sm text-gray-400">${recommendation}</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex justify-between">
+                        <span>技術分析：</span>
+                        <span class="text-yellow-400">${scores.technical.toFixed(1)}/10</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>基本面分析：</span>
+                        <span class="text-yellow-400">${scores.fundamental.toFixed(1)}/10</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>心理狀態：</span>
+                        <span class="text-yellow-400">${scores.psychological.toFixed(1)}/10</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>技能水平：</span>
+                        <span class="text-yellow-400">${scores.skill.toFixed(1)}/10</span>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Position size calculator
+        function calculatePositionSize() {
+            const accountBalance = parseFloat(document.getElementById('account-balance').value) || 0;
+            const riskPercentage = parseFloat(document.getElementById('risk-percentage').value) || 0;
+            const stopLossPips = parseFloat(document.getElementById('stop-loss-pips').value) || 0;
+            
+            if (accountBalance > 0 && riskPercentage > 0 && stopLossPips > 0) {
+                const riskAmount = accountBalance * (riskPercentage / 100);
+                const positionSize = riskAmount / stopLossPips;
+                
+                document.getElementById('position-size-result').textContent = positionSize.toFixed(2);
+            } else {
+                document.getElementById('position-size-result').textContent = '-';
+            }
+        }
+        
+        // Risk reward calculator
+        function calculateRiskReward() {
+            const entryPrice = parseFloat(document.getElementById('entry-price-rr').value) || 0;
+            const stopLoss = parseFloat(document.getElementById('stop-loss-rr').value) || 0;
+            const takeProfit = parseFloat(document.getElementById('take-profit-rr').value) || 0;
+            
+            if (entryPrice > 0 && stopLoss > 0 && takeProfit > 0) {
+                const risk = Math.abs(entryPrice - stopLoss);
+                const reward = Math.abs(takeProfit - entryPrice);
+                const ratio = reward / risk;
+                
+                document.getElementById('risk-reward-ratio').textContent = ratio.toFixed(2) + ':1';
+            } else {
+                document.getElementById('risk-reward-ratio').textContent = '-';
+            }
+        }
+        
+        // Expectancy calculator
+        function calculateExpectancy() {
+            const winRate = parseFloat(document.getElementById('win-rate').value) || 0;
+            const profitLossRatio = parseFloat(document.getElementById('profit-loss-ratio').value) || 0;
+            
+            if (winRate > 0 && profitLossRatio > 0) {
+                const expectancy = (winRate / 100) * profitLossRatio - (1 - winRate / 100);
+                document.getElementById('expectancy-result').textContent = expectancy.toFixed(2);
+            } else {
+                document.getElementById('expectancy-result').textContent = '-';
+            }
+        }
+        
+        // Trade log functions
+        function addTradeLog() {
+            const symbol = document.getElementById('trade-symbol').value;
+            const reason = document.getElementById('decision-reason').value;
+            const readiness = parseInt(document.getElementById('readiness-log').value);
+            
+            if (symbol && reason) {
+                const log = {
+                    id: Date.now(),
+                    timestamp: new Date().toLocaleString(),
+                    symbol: symbol,
+                    reason: reason,
+                    readiness: readiness
+                };
+                
+                tradeLogs.unshift(log);
+                localStorage.setItem('tradeLogs', JSON.stringify(tradeLogs));
+                
+                // Clear form
+                document.getElementById('trade-symbol').value = '';
+                document.getElementById('decision-reason').value = '';
+                
+                // Update display
+                loadTradeLogs();
+                updateTradingStats();
+            }
+        }
+        
+        function loadTradeLogs() {
+            const tableBody = document.getElementById('trade-log-table');
+            tableBody.innerHTML = '';
+            
+            tradeLogs.slice(0, 10).forEach(log => {
+                const row = document.createElement('tr');
+                row.className = 'border-b border-gray-700';
+                row.innerHTML = `
+                    <td class="py-2 text-xs">${log.timestamp}</td>
+                    <td class="py-2">${log.symbol}</td>
+                    <td class="py-2 text-sm max-w-xs truncate">${log.reason}</td>
+                    <td class="py-2">
+                        <span class="px-2 py-1 rounded text-xs ${getReadinessColor(log.readiness)}">
+                            ${log.readiness}/10
+                        </span>
+                    </td>
+                    <td class="py-2">
+                        <button onclick="deleteTradeLog(${log.id})" class="text-red-400 hover:text-red-300 text-xs">
+                            刪除
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        function deleteTradeLog(id) {
+            tradeLogs = tradeLogs.filter(log => log.id !== id);
+            localStorage.setItem('tradeLogs', JSON.stringify(tradeLogs));
+            loadTradeLogs();
+            updateTradingStats();
+        }
+        
+        function updateTradingStats() {
+            const totalTrades = tradeLogs.length;
+            document.getElementById('total-trades').textContent = totalTrades;
+            
+            if (totalTrades > 0) {
+                const avgReadiness = tradeLogs.reduce((sum, log) => sum + log.readiness, 0) / totalTrades;
+                document.getElementById('avg-readiness').textContent = avgReadiness.toFixed(1) + '/10';
+                
+                const highReadinessTrades = tradeLogs.filter(log => log.readiness >= 8).length;
+                document.getElementById('high-readiness-trades').textContent = highReadinessTrades;
+                
+                const sixtyPercentTrades = tradeLogs.filter(log => log.readiness >= 6 && log.readiness <= 8).length;
+                const sixtyPercentRate = (sixtyPercentTrades / totalTrades * 100).toFixed(1);
+                document.getElementById('sixty-percent-rule-rate').textContent = sixtyPercentRate + '%';
+            } else {
+                document.getElementById('avg-readiness').textContent = '-';
+                document.getElementById('high-readiness-trades').textContent = '0';
+                document.getElementById('sixty-percent-rule-rate').textContent = '-';
+            }
+        }
+        
+        function getReadinessColor(readiness) {
+            if (readiness >= 8) return 'bg-green-500 text-white';
+            if (readiness >= 6) return 'bg-yellow-500 text-black';
+            if (readiness >= 4) return 'bg-orange-500 text-white';
+            return 'bg-red-500 text-white';
+        }
+    </script>
+</body>
+</html>

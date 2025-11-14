@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>交易心態指南 - 60%交易法則</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1d29;
+            --accent-gold: #f59e0b;
+            --success-green: #059669;
+            --warning-red: #dc2626;
+            --neutral-light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #0f172a 100%);
+            color: var(--neutral-light);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .quiz-option:hover {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--accent-gold);
+        }
+        
+        .quiz-option.selected {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-xl font-bold text-gradient">60%交易法則</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-300 hover:text-yellow-400 transition-colors duration-300">首頁</a>
+                        <a href="#guide" class="text-yellow-400">心態指南</a>
+                        <a href="risk-calculator.html" class="text-gray-300 hover:text-yellow-400 transition-colors duration-300">風險工具</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">
+                <span class="text-gradient">交易心態完全指南</span>
+            </h1>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                深入了解60%交易法則的心理學基礎，掌握實用的策略和技巧
+            </p>
+        </div>
+    </section>
+
+    <!-- Perfectionism Trap -->
+    <section id="guide" class="py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h2 class="text-3xl font-bold text-gradient mb-6">完美主義的陷阱</h2>
+                    <div class="space-y-6 text-gray-300">
+                        <p>
+                            在交易世界中，完美主義是最危險的心理陷阱之一。許多交易者認為必須找到完美的入場點、完美的出場點，才能確保交易成功。這種思維模式導致：
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-red-400 mr-3">•</span>
+                                <span><strong>分析癱瘓：</strong>過度分析市場，錯失最佳時機</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-red-400 mr-3">•</span>
+                                <span><strong>機會成本：</strong>等待完美信號期間錯失大量機會</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-red-400 mr-3">•</span>
+                                <span><strong>心理壓力：</strong>追求不可能的完美標準造成巨大壓力</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-red-400 mr-3">•</span>
+                                <span><strong>學習停滯：</strong>不敢實踐，無法從實戰中學習</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-8">
+                    <h3 class="text-xl font-bold mb-4 text-center">完美主義者 vs 行動派</h3>
+                    <div id="comparison-chart" class="h-64"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 60% Rule Deep Dive -->
+    <section class="py-16 bg-black bg-opacity-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gradient mb-4">60%法則深度解析</h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+                    為什麼60%是最佳行動點？這背後有著深刻的統計學和心理學原理
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="glass-card rounded-xl p-6 hover-lift">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold text-black">統計</span>
+                        </div>
+                        <h3 class="text-xl font-bold">統計學優勢</h3>
+                    </div>
+                    <p class="text-gray-300 text-sm">
+                        60%的準備度意味著你有超過一半的勝算，在大量重複的情況下，這個概率足以產生穩定的正收益。
+                    </p>
+                </div>
+                
+                <div class="glass-card rounded-xl p-6 hover-lift">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold text-black">時間</span>
+                        </div>
+                        <h3 class="text-xl font-bold">時間價值</h3>
+                    </div>
+                    <p class="text-gray-300 text-sm">
+                        從60%到100%的準備度提升需要大量時間，而這段時間內市場機會的成本可能遠超過額外準備帶來的收益。
+                    </p>
+                </div>
+                
+                <div class="glass-card rounded-xl p-6 hover-lift">
+                    <div class="text-center mb-4">
+                        <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold text-black">學習</span>
+                        </div>
+                        <h3 class="text-xl font-bold">實踐學習</h3>
+                    </div>
+                    <p class="text-gray-300 text-sm">
+                        真實的交易經驗比紙上談兵更有價值。60%行動讓你在控制風險的同時獲得寶貴的實戰經驗。
+                    </p>
+                </div>
+            </div>
+            
+            <div class="glass-card rounded-xl p-8">
+                <h3 class="text-2xl font-bold mb-6 text-center">60%法則實施步驟</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-bold mb-4 text-yellow-400">行動前準備</h4>
+                        <ol class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <span class="bg-yellow-500 text-black rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">1</span>
+                                <span>確定交易策略和入場條件</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-yellow-500 text-black rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">2</span>
+                                <span>設定止損和止盈點位</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-yellow-500 text-black rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">3</span>
+                                <span>評估當前市場環境</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-yellow-500 text-black rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">4</span>
+                                <span>檢查個人風險承受能力</span>
+                            </li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-4 text-green-400">行動執行</h4>
+                        <ol class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">5</span>
+                                <span>快速評估準備度（0-100%）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">6</span>
+                                <span>如果達到60%，立即執行</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">7</span>
+                                <span>嚴格執行預設的風控規則</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3 mt-0.5">8</span>
+                                <span>記錄交易決策和結果</span>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mindset Test -->
+    <section class="py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gradient mb-4">交易心態測試</h2>
+                <p class="text-gray-300 text-lg">
+                    測試你的交易心態，了解是否需要調整策略
+                </p>
+            </div>
+            
+            <div class="glass-card rounded-xl p-8">
+                <div id="quiz-container">
+                    <div class="quiz-question" id="question-1">
+                        <h3 class="text-xl font-bold mb-6">當你看到一個交易機會時，你的第一反應是？</h3>
+                        <div class="space-y-4">
+                            <div class="quiz-option glass-card rounded-lg p-4 border border-gray-600" data-score="1">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="q1" value="1" class="mr-3">
+                                    <span>立即分析所有可能的風險和結果</span>
+                                </label>
+                            </div>
+                            <div class="quiz-option glass-card rounded-lg p-4 border border-gray-600" data-score="3">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="q1" value="3" class="mr-3">
+                                    <span>快速評估後考慮行動</span>
+                                </label>
+                            </div>
+                            <div class="quiz-option glass-card rounded-lg p-4 border border-gray-600" data-score="1">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="q1" value="1" class="mr-3">
+                                    <span>等待更多確認信號</span>
+                                </label>
+                            </div>
+                            <div class="quiz-option glass-card rounded-lg p-4 border border-gray-600" data-score="2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="q1" value="2" class="mr-3">
+                                    <span>果斷行動</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question hidden" id="question-2">
+                        <h3 class="text-xl font-bold mb-6">你認為完美的交易入場點是？</h3>
+                        <div class="space-y-4">
+                            <div class="quiz-option glass-card rounded-lg p-4 border border-gray-600" data-score="1">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="q2" value="1" class="mr-3">
+                                    <span>必須100%確定才能行動</span>
+                                </label>
+                            </div>
+                            <div class="quiz-option glass-card rounded-lg p-4 border border-gray-600" data-score="3">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="q2" value="3" class="mr-3">
+                                    <span>有60-70%把握就夠了</span>
+                                </label>
+                            </div>
+                            <div class="quiz-option glass-card rounded-lg p-4 border border-gray-600" data-score="2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="q2" value="2" class="mr-3">
+                                    <span>需要80-90%的把握</span>
+                                </label>
+                            </div>
+                            <div class="quiz-option glass-card rounded-lg p-4 border border-gray-600" data-score="2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="q2" value="2" class="mr-3">
+                                    <span>50%把握就可以行動</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question hidden" id="question-3">
+                        <h3 class="text-xl font-bold mb-6">當交易出現小額虧損時，你會？</h3>
+                        <div class="space-y-4">
+                            <div class="quiz-option glass-card rounded-lg p-4 border border-gray-600" data-score="2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="q3" value="2" class="mr-3">
+                                    <span>立即止損離場</span>
+                                </label>
+                            </div>
+                            <div class="quiz-option glass-card rounded-lg p-4 border border-gray-600" data-score="1">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="q3" value="1" class="mr-3">
+                                    <span>等待反彈</span>
+                                </label>
+                            </div>
+                            <div class="quiz-option glass-card rounded-lg p-4 border border-gray-600" data-score="1">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="q3" value="1" class="mr-3">
+                                    <span>加倉攤平成本</span>
+                                </label>
+                            </div>
+                            <div class="quiz-option glass-card rounded-lg p-4 border border-gray-600" data-score="3">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="q3" value="3" class="mr-3">
+                                    <span>按預設計劃執行</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <button id="next-btn" onclick="nextQuestion()" class="bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-3 px-8 rounded-lg transition-all duration-300 disabled:opacity-50" disabled>
+                            下一題
+                        </button>
+                        <button id="result-btn" onclick="showResult()" class="bg-green-500 hover:bg-green-400 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 hidden">
+                            查看結果
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="quiz-result" class="hidden">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold mb-6">你的心態分析結果</h3>
+                        <div id="result-content" class="glass-card rounded-lg p-6 mb-6">
+                            <!-- Result content will be inserted here -->
+                        </div>
+                        <button onclick="restartQuiz()" class="bg-blue-500 hover:bg-blue-400 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300">
+                            重新測試
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practical Strategies -->
+    <section class="py-16 bg-black bg-opacity-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gradient mb-4">實用策略與技巧</h2>
+                <p class="text-gray-300 text-lg">
+                    掌握這些技巧，讓60%法則成為你的交易優勢
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card rounded-xl p-8 hover-lift">
+                    <h3 class="text-xl font-bold mb-4 text-yellow-400">克服完美主義</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <span class="text-green-400 mr-3">✓</span>
+                            <span>設定明確的交易計劃和規則</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-400 mr-3">✓</span>
+                            <span>接受虧損是交易的一部分</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-400 mr-3">✓</span>
+                            <span>專注於過程而非結果</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-400 mr-3">✓</span>
+                            <span>建立固定的決策流程</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="glass-card rounded-xl p-8 hover-lift">
+                    <h3 class="text-xl font-bold mb-4 text-green-400">提升行動力</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <span class="text-yellow-400 mr-3">→</span>
+                            <span>使用交易清單快速評估</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-yellow-400 mr-3">→</span>
+                            <span>設定時間限制避免猶豫</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-yellow-400 mr-3">→</span>
+                            <span>從小額交易開始練習</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-yellow-400 mr-3">→</span>
+                            <span>記錄決策原因和結果</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-700">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">
+                © 2024 60%交易法則. 基於科學的交易心理學研究，助力交易者實現突破。
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Quiz functionality
+        let currentQuestion = 1;
+        let totalScore = 0;
+        let answers = {};
+        
+        // Initialize quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeQuiz();
+            initializeComparisonChart();
+        });
+        
+        function initializeQuiz() {
+            // Add event listeners to quiz options
+            document.querySelectorAll('.quiz-option input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const questionDiv = this.closest('.quiz-question');
+                    const questionId = questionDiv.id;
+                    
+                    // Remove selected class from all options in this question
+                    questionDiv.querySelectorAll('.quiz-option').forEach(option => {
+                        option.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to the chosen option
+                    this.closest('.quiz-option').classList.add('selected');
+                    
+                    // Store answer
+                    answers[questionId] = parseInt(this.value);
+                    
+                    // Enable next button
+                    document.getElementById('next-btn').disabled = false;
+                });
+            });
+        }
+        
+        function nextQuestion() {
+            const currentQ = document.getElementById(`question-${currentQuestion}`);
+            currentQ.classList.add('hidden');
+            
+            currentQuestion++;
+            
+            if (currentQuestion <= 3) {
+                const nextQ = document.getElementById(`question-${currentQuestion}`);
+                nextQ.classList.remove('hidden');
+                
+                document.getElementById('next-btn').disabled = true;
+                
+                if (currentQuestion === 3) {
+                    document.getElementById('next-btn').classList.add('hidden');
+                    document.getElementById('result-btn').classList.remove('hidden');
+                }
+            }
+        }
+        
+        function showResult() {
+            // Calculate total score
+            totalScore = Object.values(answers).reduce((sum, score) => sum + score, 0);
+            
+            // Hide quiz container
+            document.getElementById('quiz-container').classList.add('hidden');
+            
+            // Show result
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.classList.remove('hidden');
+            
+            // Generate result content
+            const resultContent = document.getElementById('result-content');
+            let resultMessage = '';
+            let resultClass = '';
+            
+            if (totalScore >= 8) {
+                resultMessage = `
+                    <h4 class="text-xl font-bold text-green-400 mb-4">優秀的交易心態！</h4>
+                    <p class="text-gray-300 mb-4">
+                        你的心態非常適合60%交易法則。你已經具備了果斷行動的能力，
+                        能夠在適當的時機做出決策，這是交易成功的關鍵特質。
+                    </p>
+                    <div class="text-yellow-400 font-bold">建議：繼續保持，開始實踐60%法則</div>
+                `;
+                resultClass = 'border-green-500';
+            } else if (totalScore >= 5) {
+                resultMessage = `
+                    <h4 class="text-xl font-bold text-yellow-400 mb-4">良好的基礎，需要改進</h4>
+                    <p class="text-gray-300 mb-4">
+                        你有一定的交易基礎，但有時會猶豫不決。建議重點練習快速決策，
+                        建立固定的交易流程，這樣可以更好地應用60%法則。
+                    </p>
+                    <div class="text-yellow-400 font-bold">建議：加強決策訓練，建立交易系統</div>
+                `;
+                resultClass = 'border-yellow-500';
+            } else {
+                resultMessage = `
+                    <h4 class="text-xl font-bold text-red-400 mb-4">需要重大改進</h4>
+                    <p class="text-gray-300 mb-4">
+                        你傾向於完美主義，這可能會阻礙你的交易成功。建議從小額交易開始，
+                        練習在60%把握時就行動，逐步建立信心。
+                    </p>
+                    <div class="text-red-400 font-bold">建議：從小額開始，練習快速決策</div>
+                `;
+                resultClass = 'border-red-500';
+            }
+            
+            resultContent.innerHTML = resultMessage;
+            resultContent.className = `glass-card rounded-lg p-6 ${resultClass}`;
+        }
+        
+        function restartQuiz() {
+            currentQuestion = 1;
+            totalScore = 0;
+            answers = {};
+            
+            // Reset UI
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            
+            // Hide all questions except first
+            document.querySelectorAll('.quiz-question').forEach((q, index) => {
+                if (index === 0) {
+                    q.classList.remove('hidden');
+                } else {
+                    q.classList.add('hidden');
+                }
+            });
+            
+            // Reset buttons
+            document.getElementById('next-btn').disabled = true;
+            document.getElementById('next-btn').classList.remove('hidden');
+            document.getElementById('result-btn').classList.add('hidden');
+            
+            // Clear selections
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.checked = false;
+            });
+        }
+        
+        function initializeComparisonChart() {
+            const chartDom = document.getElementById('comparison-chart');
+            const chart = echarts.init(chartDom);
+            
+            const option = {
+                backgroundColor: 'transparent',
+                tooltip: {
+                    trigger: 'axis',
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    borderColor: '#f59e0b',
+                    textStyle: {
+                        color: '#ffffff'
+                    }
+                },
+                legend: {
+                    data: ['完美主義者', '行動派'],
+                    textStyle: {
+                        color: '#ffffff'
+                    }
+                },
+                radar: {
+                    indicator: [
+                        { name: '決策速度', max: 100 },
+                        { name: '機會把握', max: 100 },
+                        { name: '實踐經驗', max: 100 },
+                        { name: '心理壓力', max: 100 },
+                        { name: '學習效率', max: 100 },
+                        { name: '整體收益', max: 100 }
+                    ],
+                    axisLine: {
+                        lineStyle: {
+                            color: '#6b7280'
+                        }
+                    },
+                    axisLabel: {
+                        color: '#9ca3af'
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: '#374151'
+                        }
+                    }
+                },
+                series: [{
+                    name: '交易風格對比',
+                    type: 'radar',
+                    data: [
+                        {
+                            value: [30, 40, 25, 80, 35, 45],
+                            name: '完美主義者',
+                            itemStyle: {
+                                color: '#dc2626'
+                            },
+                            areaStyle: {
+                                color: 'rgba(220, 38, 38, 0.3)'
+                            }
+                        },
+                        {
+                            value: [85, 90, 95, 40, 90, 85],
+                            name: '行動派',
+                            itemStyle: {
+                                color: '#059669'
+                            },
+                            areaStyle: {
+                                color: 'rgba(5, 150, 105, 0.3)'
+                            }
+                        }
+                    ]
+                }]
+            };
+            
+            chart.setOption(option);
+        }
+    </script>
+</body>
+</html>
